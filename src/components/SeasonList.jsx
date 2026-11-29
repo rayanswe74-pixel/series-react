@@ -1,4 +1,3 @@
-
 import EpisodeItem from "./EpisodeItem.jsx";
 
 function SeasonList({ seasons }) {
