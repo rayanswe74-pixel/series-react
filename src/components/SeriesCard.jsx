@@ -1,20 +1,36 @@
-function seriesCard({title,genre,startYear,creator,ended,nextyear,seasons}){
 
+function SeriesCard({ title,genre,startYear,creator,ended,nextYear,seasons}) {
+  return (
+    <article className="series-card">
 
-    return(
-<article class="series-card">
-  <div class="series-card__top">
-    <h2 class="series-card__title">{title}</h2>
-    <span class="badge badge--ended">{ended}</span>
-  </div>
-  <p class="series-card__meta">{genre},{startYear},{creator} </p>
-  <p class="series-card__meta">{seasons.length}</p>
-</article>
+      <div className="series-card__top">
+        <h2 className="series-card__title">{title}</h2>
 
+        {ended ? (
+          <span className="badge badge--ended">הסתיימה</span>
+        ) : (
+          <span className="badge badge--running">משודרת</span>
+        )}
+      </div>
 
+      <p className="series-card__meta">
+        {genre} · {startYear} · {creator}
+      </p>
 
+      <p className="series-card__meta">
+        {seasons.length > 0
+          ? `${seasons.length} עונות`
+          : "עוד אין עונות"}
+      </p>
 
+      {nextYear !== undefined && (
+        <p className="series-card__next">
+          עונה חדשה ב־{nextYear}
+        </p>
+      )}
 
-    );
+    </article>
+  );
 }
-export default seriesCard;
+
+export default SeriesCard;
