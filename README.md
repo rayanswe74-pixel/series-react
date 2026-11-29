@@ -1,16 +1,24 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+פרויקט React להצגת סדרות, עונות ופרקים, עם אפשרות לשמור סדרות, להציג פרקים ולסנן ולמיין את הרשימה.
 
-Currently, two official plugins are available:
+## איך מריצים את הפרויקט?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## שאלות ותשובות
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. בתקלה #3 הקונסול הראה שהמשתנה `votes` כן גדל. למה המסך לא השתנה, ומה `useState` עושה אחרת?
 
-## Expanding the ESLint configuration
+המשתנה `votes` גדל, אבל React לא ידע שהוא השתנה ולכן לא הציג את הערך החדש במסך. כשמשתמשים ב־`useState`, React מזהה שהערך השתנה ומרנדר מחדש את הרכיב. כך המסך מציג את מספר ההצבעות המעודכן.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 2. איזה `key` בחרתם ב־`SeriesList`, ולמה לא כדאי להשתמש במיקום של הסדרה במערך (index)?
+
+בחרנו להשתמש ב־`item.id` בתור `key`, כי לכל סדרה יש מזהה ייחודי. לא כדאי להשתמש ב־index, כי כאשר מסננים או משנים את סדר הרשימה, המיקום של הסדרות משתנה. React עלול לזהות את הפריטים בצורה לא נכונה.
+
+### 3. בחלק C3 — למה מיינתם עותק, ומה היה קורה למערך `series` אם הייתם ממיינים אותו עצמו?
+
+יצרנו עותק של המערך בעזרת `[...series]`, כדי לא לשנות את המערך המקורי. פעולת `sort()` משנה את המערך שעליו מפעילים אותה. אם היינו ממיינים את `series` עצמו, הסדר המקורי של הנתונים היה משתנה.
