@@ -10,9 +10,12 @@ function EpisodeItem({ title, rating, duration }) {
   return (
     <li className="episode">
       <span className="episode__title">{title}</span>
+
       <span className="episode__info">
-        <span className="episode__rating">★ {rating}</span> · {duration} דק'
+        <span className="episode__rating">★ {rating}</span>
+        · {duration} דק'
       </span>
+
       <button className="episode__vote" onClick={addVote}>
         👍 {votes}
       </button>
