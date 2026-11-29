@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import SeasonList from "./SeasonList.jsx";
 
@@ -9,14 +8,14 @@ function SeriesCard({
   creator,
   ended,
   nextYear,
-  seasons
+  seasons,
+  saved,
+  onToggleSaved
 }) {
-  const [saved, setSaved] = useState(false);
   const [showSeasons, setShowSeasons] = useState(false);
 
   return (
     <article className={saved ? "series-card series-card--saved" : "series-card"}>
-
       <div className="series-card__top">
         <h2 className="series-card__title">{title}</h2>
 
@@ -44,10 +43,7 @@ function SeriesCard({
       )}
 
       <div className="series-card__actions">
-        <button
-          className="btn"
-          onClick={() => setSaved(!saved)}
-        >
+        <button className="btn" onClick={onToggleSaved}>
           {saved ? "★ שמורה" : "☆ לשמור"}
         </button>
 
@@ -60,7 +56,6 @@ function SeriesCard({
       </div>
 
       {showSeasons && <SeasonList seasons={seasons} />}
-
     </article>
   );
 }
