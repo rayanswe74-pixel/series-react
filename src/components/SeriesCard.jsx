@@ -1,5 +1,13 @@
 
-function SeriesCard({ title,genre,startYear,creator,ended,nextYear,seasons}) {
+function SeriesCard({
+  title,
+  genre,
+  startYear,
+  creator,
+  ended,
+  nextYear,
+  seasons
+}) {
   return (
     <article className="series-card">
 
